@@ -112,6 +112,16 @@ Windows 可以使用现有 WSL `Ubuntu` 执行上述命令，仓库对应路径�
 
 本机 WSL 已安装 Ruby 3.2.3 与 Bundler 2.4.20。如果当前网络仅提供 `ALL_PROXY`，而 Bundler 连接 RubyGems 超时，可在该次终端中将 `http_proxy` 和 `https_proxy` 设为现有 `ALL_PROXY` 的值后重试；不在文档中记录代理凭据，不改全局网络设置。
 
+**本地依赖状态与替代验证：**2026-11-23 接管时，RubyGems 依赖下载未能稳定完成，因此尚不能宣称本机 `bundle exec jekyll build/serve` 已可用。本次已成功运行 GitHub Pages 的真实构建与部署，并下载同一提交的 `github-pages` artifact，解压其中的 `artifact.tar` 到本地 `_site/`，核对生成页面。今后若本地依赖仍受网络影响，可使用这一方式验证正式构建输出；本地源文件有修改后，必须重新构建，旧 artifact 不能代表新源码。
+
+下载构建产物可在对应成功运行的 Actions 页面完成；下载文件放在忽略目录中，不提交。预览已解压的静态产物可在仓库根目录运行：
+
+```powershell
+& 'C:\Users\Ethan\anaconda3\python.exe' -m http.server 4000 --bind 127.0.0.1 --directory _site
+```
+
+此方式不监听源码、不执行 Jekyll，适合检查已构建页面。使用完成后停止预览服务。
+
 ## 发布机制与检查
 
 - 已有工作流 `.github/workflows/pages.yml` 在推送 `main` 或手动触发后运行，使用 `actions/jekyll-build-pages` 构建、上传 Pages artifact，再由 `actions/deploy-pages` 部署。
@@ -125,4 +135,5 @@ Windows 可以使用现有 WSL `Ubuntu` 执行上述命令，仓库对应路径�
 - 2026-11-22：将已有仓库拉取到上述本地根目录，沿用 Jekyll、现有主题、文章与发布工作流，不重新建站。
 - 接管时站点可以访问，已有四篇文章：`2024-11-09-deploy-to-github-pages.md`、`2025-05-20-welcome.md`、`2025-06-18-markdown-cheatsheet.md`、`2026-09-14-ai.md`。保留既有内容；后续文章清单以仓库为准。
 - 将默认文章作者从主题占位值 `Your Name` 修正为 `zzlin233`，使未指定作者的文章正确署名。
+- 2026-11-23 接管验证：正式构建和部署成功；四篇现有文章、首页、归档、标签、样式与示例图片线上访问正常；已检查构建产物中的内部资源引用、文章作者和维护文档排除情况。后续发布仍按当次提交重新验证。
 - 用户已明确要求建立本文件，无需再次征求创建许可。根目录 `AGENTS.md` 尚未创建；如未来需要新增项目特有的长期约束，按用户要求先征得同意，勿将临时任务流水写入其中。
