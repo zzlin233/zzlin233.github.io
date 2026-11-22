@@ -67,7 +67,7 @@ defaults:
       type: posts
     values:
       layout: post
-      author: "Your Name"
+      author: "zzlin233"
 
 # ---------- 插件 (GitHub Pages 白名单) ----------
 plugins:
@@ -75,6 +75,8 @@ plugins:
 
 exclude:
   - README.md
+  - PROJECT.md
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - .github

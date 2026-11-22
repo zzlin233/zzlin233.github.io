@@ -1,5 +1,11 @@
 # jyywiki-blog
 
+## 本站维护
+
+本仓库是 [ZZLin's Wiki](https://zzlin233.github.io/) 的源代码。
+长期维护、文章与图片约定、验证和发布步骤见 [PROJECT.md](PROJECT.md)。
+后续协助写作或维护前，请先阅读该文档；下面保留主题的通用说明。
+
 一个仿照 [jyywiki.cn](https://jyywiki.cn/)（蒋炎岩老师的 Wiki）设计风格的
 **极简中文博客主题**，基于 Jekyll，可直接部署到 **GitHub Pages**，无需本地
 安装任何工具链——push 代码即可自动构建发布。
