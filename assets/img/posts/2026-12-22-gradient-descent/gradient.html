@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>梯度下降实验</title>
+<style>body{background:#f3f7fa;color:#18324a;font:16px/1.6 system-ui;margin:0}main{background:white;max-width:680px;margin:3vh auto;padding:3%;border-radius:18px}h2{margin:0}svg{width:100%;display:block}button{border:1px solid #b6ccdf;background:#fff;color:#1464ac;padding:7px 12px;margin:4px;border-radius:8px;font:inherit;cursor:pointer}button[aria-pressed=true],#go{background:#1464ac;color:white}input{width:60%;vertical-align:middle}output{font-weight:bold;color:#b94412}section{background:#edf5fb;padding:12px;border-radius:9px;font-variant-numeric:tabular-nums}small{color:#50667b}</style>
+<main><h2>同一个山谷，步子迈多大？</h2><small>损失 L = (w − 4)²　·　橙色为更新轨迹，绿色为最低点</small>
+<svg viewBox="0 0 600 330" id="plot" role="img" aria-label="损失曲线与参数更新轨迹"></svg>
+<label>学习率 η　<input type="range" id="eta" min="0" max="1.25" step=".01" value=".25">　<output id="val"></output></label>
+<div id="choices"></div>
+<div><button id="prev">上一步</button><button id="go">走一步</button><button id="reset">回到起点</button><button id="flip">换到右侧</button></div>
+<section id="note" aria-live="polite"></section><small>拖动学习率会从起点重算相同步数。走出画面时坐标轴会自动缩放，最多演示 10 步。</small></main>
+<script>
+const el=id=>document.getElementById(id),fmt=x=>+x.toFixed(5),eta=el('eta');
+let step=0,start=0;
+function draw(){
+const a=+eta.value;el('val').textContent=a.toFixed(2);
+let seq=[start];for(let j=0;j<step;j++){let w=seq[j];seq.push(w-a*2*(w-4))}
+let w=seq[step],g=2*(w-4),r=Math.max(4,...seq.map(v=>Math.abs(v-4))),X=v=>320+(v-4)*245/r,Y=v=>282-240*((v-4)/r)**2;
+let s='<g font-size="15" fill="#466078"><text x="8" y="20">损失 L</text>';
+for(let k=0;k<=4;k++){let y=282-60*k,x=75+k*122.5;s+='<path stroke="#dae5ed" d="M75 '+y+'H565"/><text x="68" y="'+(y+5)+'" text-anchor="end">'+fmt(r*r*k/4)+'</text><text x="'+x+'" y="306" text-anchor="middle">'+fmt(4-r+r*k/2)+'</text>'}
+s+='<text x="580" y="306">w</text></g><path d="M75 42 Q320 522 565 42" fill="none" stroke="#1464ac" stroke-width="3"/><circle cx="320" cy="282" r="8" fill="#008269"/><polyline points="'+seq.map(v=>X(v)+','+Y(v)).join(' ')+'" fill="none" stroke="#c45018" stroke-width="2" stroke-dasharray="5 3"/>';
+seq.forEach((v,i)=>s+='<circle cx="'+X(v)+'" cy="'+Y(v)+'" r="'+(i===step?6:3)+'" fill="#c45018" stroke="white"/>');
+el('plot').innerHTML=s+'<text x="'+X(w)+'" y="'+(Y(w)-13)+'" fill="#aa390c" text-anchor="middle">第 '+step+' 步</text>';
+el('note').innerHTML='第 '+step+' 步　参数 '+fmt(w)+'　损失 '+fmt((w-4)**2)+'　梯度 '+fmt(g)+'<br>下一步　'+fmt(w)+' − '+a+' × ('+fmt(g)+') ≈ <b>'+fmt(w-a*g)+'</b>';
+el('go').disabled=step===10;el('prev').disabled=!step;el('flip').textContent=start?'换到左侧':'换到右侧';for(let b of el('choices').children)b.setAttribute('aria-pressed',+b.textContent===a)
+}
+for(let a of [.05,.25,.5,.75,1,1.1]){let b=document.createElement('button');b.textContent=a;b.onclick=()=>{eta.value=a;draw()};el('choices').append(b)}
+eta.oninput=draw;el('go').onclick=()=>{step++;draw()};el('prev').onclick=()=>{step--;draw()};el('reset').onclick=()=>{step=0;draw()};el('flip').onclick=()=>{start=8-start;step=0;draw()};draw()
+</script></html>
