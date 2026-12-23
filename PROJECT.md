@@ -28,6 +28,8 @@
 
 站点采用 Jekyll + GitHub Pages，沿用现有极简中文主题：蓝黑配色、顶部毛玻璃导航、响应式排版。无需 Node.js 构建。Markdown 使用 kramdown/GFM，代码高亮使用 Rouge，公式通过 MathJax 加载。
 
+英文正文使用 Kalam，标题与站点名使用 Merienda One，代码及日期使用 Fira Mono，与 jyywiki.cn 的英文字体一致。三款字体的拉丁字形 WOFF2 子集和各自的 SIL OFL 许可保存在 `assets/fonts/`，由 `assets/css/style.scss` 加载；中文沿用原有字体回退顺序。调整字体时保留中文设置，新增字体文件须一并保留许可。
+
 | 路径 | 用途 |
 | --- | --- |
 | `_config.yml` | 站点信息、导航、URL、默认作者、文章链接规则及构建排除项 |
